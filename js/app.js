@@ -619,7 +619,7 @@
     var old = folder, h = await Library.choose().catch(function () { return null; });
     if (!h) return;
     var result = await Library.scan(h).catch(function () { return null; });
-    if (!result || !result.albums.length) { if (Library.remembers()) Library.set('folder', old); return; }
+    if (!result || !result.albums.length) { if (Library.remembers()) Library.set('folder', old.queryPermission ? old : undefined); return; }
     setPlaying(false);
     audio().pause();
     token++; standbyToken++; standby = null;
@@ -627,6 +627,16 @@
     if (state.view === 'deck') setView('wall');
     render();
     await land(h, result.albums);
+  }
+  function offer() {
+    var b = $('[data-borrow]');
+    if (!$('[data-sample]')) return;
+    b.textContent = Lines.BORROW;
+    b.hidden = false;
+    b.addEventListener('click', function (e) {
+      e.stopPropagation(); /* a click anywhere else on the opening asks for a folder */
+      if (stage === 'dark') lightsOn(Library.samples());
+    });
   }
   async function boot() {
     buildGhosts();
@@ -642,7 +652,11 @@
     Library.set('visits', visits + 1).catch(function () {});
     Library.set('line', line).catch(function () {});
     showLine(line);
-    if (!folder) $('[data-note]').textContent = Lines.NOTE + (Library.remembers() ? '' : ' ' + Lines.EACH);
+    if (!folder) {
+      $('[data-note]').textContent = Lines.NOTE + (Library.remembers() ? '' : ' ' + Lines.EACH);
+      /* the samples are the last thing in the file, so the offer waits until all of it is here */
+      if (document.readyState === 'complete') offer(); else addEventListener('load', offer);
+    }
     requestAnimationFrame(function () { opening.classList.add('is-up'); });
     /* a reload in the same sitting still holds the permission, so the lights can come up unasked */
     if (folder && await folder.queryPermission({ mode: 'read' }).catch(function () { return ''; }) === 'granted') lightsOn(folder);

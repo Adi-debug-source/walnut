@@ -1,7 +1,8 @@
 """Makes the invented record collection shown in the README: made-up artists,
 covers drawn here, and music worked out from sums. Nothing in it is anybody's.
 
-    python3 demo/make_demo.py <empty folder>
+    python3 demo/make_demo.py <empty folder>             the whole collection
+    python3 demo/make_demo.py <empty folder> --samples   the few short records the page carries, in demo/samples
 
 Needs numpy, Pillow and ffmpeg.
 """
@@ -139,18 +140,24 @@ def tune(seconds, seed):
     return (out[:n].clip(-1, 1) * 32000).astype('<i2').tobytes()
 
 
-def record(root, k):
+SAMPLES = (0, 2, 6, 7, 12)
+
+
+def record(root, k, short):
     artist, album, year, kind, paper, inks, tracks = ALBUMS[k]
     folder = root / artist / album; folder.mkdir(parents=True)
     art, wav = folder / 'cover.jpg', folder / 'tune.wav'
     art.write_bytes(cover(kind, paper, inks, artist, album, k))
-    for i, title in enumerate(tracks):
+    for i, title in enumerate(tracks[:3] if short else tracks):
+        length = random.Random(k * 50 + i).randint(*((28, 42) if short else (95, 290)))
         with wave.open(str(wav), 'wb') as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(tune(random.Random(k * 50 + i).randint(95, 290), k * 50 + i))
-        tags = {'title': title, 'artist': artist, 'album_artist': artist, 'album': album, 'date': year, 'track': f'{i + 1}/{len(tracks)}'}
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(tune(length, k * 50 + i))
+        tags = {'title': title, 'artist': artist, 'album_artist': artist, 'album': album, 'date': year, 'track': f'{i + 1}/{3 if short else len(tracks)}'}
         m4a = k % 5 == 4
-        subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-i', art, '-map', '0', '-map', '1', '-c:v', 'copy', '-disposition:v', 'attached_pic',
-                        '-c:a', 'aac' if m4a else 'libmp3lame', '-b:a', '40k', *([] if m4a else ['-id3v2_version', '3'])]
+        # a sample carries its picture once, on the first track, to keep the page small
+        picture = ['-i', art, '-map', '0', '-map', '1', '-c:v', 'copy', '-disposition:v', 'attached_pic'] if not (short and i) else []
+        subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, *picture,
+                        '-c:a', 'aac' if m4a else 'libmp3lame', '-b:a', '32k' if short else '40k', *([] if m4a else ['-id3v2_version', '3'])]
                        + [x for key, v in tags.items() for x in ('-metadata', f'{key}={v}')]
                        + [folder / f'{i + 1:02d} {title}.{"m4a" if m4a else "mp3"}'], check=True)
     wav.unlink(); art.unlink()
@@ -160,4 +167,5 @@ if __name__ == '__main__':
     root = Path(sys.argv[1])
     root.mkdir(parents=True, exist_ok=True)
     if any(root.iterdir()): sys.exit('that folder is not empty')
-    with Pool(3) as pool: pool.starmap(record, [(root, k) for k in range(len(ALBUMS))])
+    short = '--samples' in sys.argv
+    with Pool(3) as pool: pool.starmap(record, [(root, k, short) for k in (SAMPLES if short else range(len(ALBUMS)))])

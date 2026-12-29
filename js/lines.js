@@ -27,6 +27,8 @@
   /* for a browser that cannot keep the folder; Firefox and Safari call picking one an upload */
   var EACH = 'This browser cannot remember the folder, so you pick it each visit. If it says \'upload\', ignore the word: nothing leaves your computer.';
 
+  var BORROW = 'No music files? Borrow a few made-up records.';
+
   /* visits: how many times the page has been opened before. last: the line
      shown on the previous visit. known: a folder is remembered. hour: 0 to 23.
      random: a number from 0 up to, not including, 1. */
@@ -41,7 +43,7 @@
     return pool[Math.floor(random * pool.length)];
   }
 
-  var api = { pick: pick, FIRST: FIRST, ANY: ANY, RETURNING: RETURNING, LATE: LATE, AFTER: AFTER, NOTE: NOTE, EACH: EACH };
+  var api = { pick: pick, FIRST: FIRST, ANY: ANY, RETURNING: RETURNING, LATE: LATE, AFTER: AFTER, NOTE: NOTE, EACH: EACH, BORROW: BORROW };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WalnutLines = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -50,17 +50,24 @@
   /* False where the browser cannot keep a folder from one visit to the next. */
   function remembers() { return 'showDirectoryPicker' in root; }
 
-  /* The files of a file input, dressed as the folder they came from. */
+  /* Loose files, dressed as the folder they came from. Each has its path in that folder. */
   function given(files) {
     return {
       kind: 'directory',
       values: async function* () {
-        for (var file of files) {
-          var name = file.webkitRelativePath.split('/').slice(1).join('/');
-          if (!/(^|\/)\./.test(name)) yield { kind: 'file', name: name, getFile: Promise.resolve.bind(Promise, file) };
+        for (var f of files) {
+          if (!/(^|\/)\./.test(f.path)) yield { kind: 'file', name: f.path, getFile: Promise.resolve.bind(Promise, f.file) };
         }
       }
     };
+  }
+  /* The invented records build.js packs into the one-file page, for somebody with no music files. Null where there are none. */
+  function samples() {
+    var packed = Array.from(document.querySelectorAll('[data-sample]'));
+    return packed.length ? given(packed.map(function (el) {
+      var bytes = Uint8Array.from(atob(el.textContent), function (c) { return c.charCodeAt(0); });
+      return { path: el.dataset.sample, file: new File([bytes], 'sample.mp3', { type: 'audio/mpeg', lastModified: 0 }) };
+    })) : null;
   }
   function chooseFiles() {
     return new Promise(function (resolve) {
@@ -68,7 +75,7 @@
       input.type = 'file';
       input.webkitdirectory = true;
       input.hidden = true;
-      input.onchange = function () { input.remove(); resolve(given(Array.from(input.files))); };
+      input.onchange = function () { input.remove(); resolve(given(Array.from(input.files, function (f) { return { path: f.webkitRelativePath.split('/').slice(1).join('/'), file: f }; }))); };
       input.oncancel = function () { input.remove(); resolve(null); };
       document.body.appendChild(input); /* Safari throws a loose one away while its dialog is up, and the answer with it */
       input.click();
@@ -231,7 +238,7 @@
   }
 
   root.WalnutLibrary = {
-    get: get, set: set, remembered: remembered, remembers: remembers, choose: choose, allow: allow,
+    get: get, set: set, remembered: remembered, remembers: remembers, samples: samples, choose: choose, allow: allow,
     scan: scan, file: file, fullCover: fullCover, wallCover: wallCover, plainCover: plainCover, pool: pool
   };
 })(self);

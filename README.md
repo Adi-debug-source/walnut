@@ -7,7 +7,9 @@ Pick your music folder and your albums stand up on walnut shelves. Click one and
 
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-6f4e37)](LICENSE)
 [![no account, no install](https://img.shields.io/badge/no%20account-no%20install-5c6371)](#how-to-use-it)
-[![nothing is uploaded](https://img.shields.io/badge/nothing%20is-uploaded-5c6371)](#privacy)
+[![uploads: none](https://img.shields.io/badge/uploads-none-5c6371)](#privacy)
+
+**[Play it in your browser](https://adi-debug-source.github.io/walnut/)**
 
 [How to use it](#how-to-use-it) · [What it reads](#what-it-reads) · [Privacy](#privacy) · [Browsers](#browsers) · [Keys](#keys) · [How it works](#how-it-works)
 
@@ -27,6 +29,8 @@ Two ways. Open the live page, or download one file and open it offline.
 - **Offline:** download `index.html` from the repo and open it in your browser. It behaves the same.
 
 Either way, press U or click anywhere to pick the folder your music is in. Your albums appear on the shelves, and you click one to play it.
+
+No music files? Click 'Borrow a few made-up records' on the opening screen. There are five, with tunes made in code, so do not expect a hit. Press U whenever you want to swap them for your own.
 
 It is made for a computer screen. I have not tested it on a phone, or on Windows or Linux yet.
 
@@ -70,7 +74,7 @@ On the record, the arrows do something different: left and right skip 5 seconds,
 
 ## How it works
 
-Plain HTML, CSS and JavaScript, no libraries. The wood, the record and the tonearm were rendered in Blender or drawn in code. `node build.js` packs the source files into the one `index.html` you can download, and `node --test` runs the tests. The invented records come from `demo/make_demo.py`.
+Plain HTML, CSS and JavaScript, no libraries. The wood, the record and the tonearm were rendered in Blender or drawn in code. `node build.js` packs the source files and the five borrowed records into the one `index.html` you can download, and `node --test` runs the tests. The invented records come from `demo/make_demo.py`.
 
 Everything in the recording at the top is invented: the artists, the covers (drawn in code) and the music (made in code). None of it is real.
 

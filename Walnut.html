@@ -130,7 +130,10 @@ img{display:block}
 .ask{margin-top:1.5em;font:italic 400 max(15px,calc(var(--size)*.27))/1 var(--serif);letter-spacing:.04em;transition:opacity 1.1s ease .5s}
 /* for a first visit: on the next stretch of wall down, or above the first shelf in a window too short for that */
 .note{position:absolute;left:0;right:0;top:calc(var(--gap-top) + var(--gap) + var(--shelf));max-width:34em;margin:0 auto;padding:0 6vw;box-sizing:content-box;color:#b08d58;opacity:0;text-align:center;text-wrap:balance;font:400 clamp(15px,1.35vw,21px)/1.5 var(--serif);transition:opacity 1.1s ease 1s}
-@media (min-aspect-ratio:7/4){.note{top:7vw}}
+.borrow{display:block;margin:.7em auto 0;padding:.2em .4em;font:italic 400 1em/1.4 var(--serif);color:#d0a765;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
+.borrow[hidden]{display:none}
+.borrow:hover,.borrow:focus-visible{color:var(--text)}
+@media (min-aspect-ratio:7/4){.note{top:5vw}}
 .opening.is-up .line{opacity:1}
 .opening.is-up .ask{opacity:.8}
 .opening.is-up .note{opacity:.9}
@@ -365,7 +368,7 @@ img{display:block}
         <p class="line" data-line></p>
         <p class="ask">Press U</p>
       </div>
-      <p class="note" data-note></p>
+      <div class="note"><span data-note></span><button class="borrow" type="button" data-borrow hidden></button></div>
     </div>
     <div class="wall-bar" data-bar>
       <span class="inlay"><span class="inlay-fill"></span></span>
