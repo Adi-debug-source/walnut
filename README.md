@@ -9,7 +9,7 @@ Pick your music folder and your albums stand up on walnut shelves. Click one and
 [![no account, no install](https://img.shields.io/badge/no%20account-no%20install-5c6371)](#how-to-use-it)
 [![uploads: none](https://img.shields.io/badge/uploads-none-5c6371)](#privacy)
 
-**[Play it in your browser](https://adi-debug-source.github.io/walnut/)**
+**[Play it in your browser](https://adi-debug-source.github.io/walnut/)** · **[Download it](https://github.com/Adi-debug-source/walnut/releases/latest/download/Walnut.html)**
 
 [How to use it](#how-to-use-it) · [What it reads](#what-it-reads) · [Privacy](#privacy) · [Browsers](#browsers) · [Keys](#keys) · [How it works](#how-it-works)
 
@@ -26,7 +26,7 @@ I am giving it away because I would rather people used it than paid for it.
 Two ways. Open the live page, or download one file and open it offline.
 
 - **The live page:** https://adi-debug-source.github.io/walnut/
-- **Offline:** download `index.html` from the repo and open it in your browser. It behaves the same.
+- **Offline:** [download `Walnut.html`](https://github.com/Adi-debug-source/walnut/releases/latest/download/Walnut.html) and open it in your browser. It is one file and behaves the same.
 
 Either way, press U or click anywhere to pick the folder your music is in. Your albums appear on the shelves, and you click one to play it.
 
