@@ -8,8 +8,8 @@
 /* Walnut: a wooden record player in low lamp light. One accent: brass amber.
    The lamp is up and to the left everywhere, so every highlight faces it.
    Moving parts change only transform and opacity. */
-/* Windows has none of the sign-writing fonts, and its 'cursive' is Comic Sans. Segoe Script is far wider, so it is set smaller. */
-@font-face{font-family:Painted;src:local('Segoe Script'),local('SegoeScript');size-adjust:70%}
+/* SignPainter comes only with macOS; everywhere else the opening is set in Yellowtail, a little wider and so set smaller */
+@font-face{font-family:Yellowtail;src:url(font/Yellowtail-Regular.ttf);size-adjust:92%}
 :root{
   --amber:#e3a857;
   --text:#eddcc2;
@@ -18,7 +18,7 @@
   --room:#120c08;
   --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
   --sans:Optima,'Gill Sans','Segoe UI',sans-serif;
-  --script:SignPainter,'Brush Script MT','Snell Roundhand',Painted,cursive;
+  --script:SignPainter,Yellowtail,cursive;
   --paint:#84663a;
   --wear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .04 0 0 0 0 .02 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --walnut:url(img/walnut.webp);
@@ -126,7 +126,8 @@ img{display:block}
 .opening{--gap-top:20.6vw;--gap:17.7vw;--shelf:4vw;--size:5.8vw;position:absolute;inset:0;z-index:7;cursor:pointer}
 .words{position:absolute;left:0;right:0;top:min(var(--gap-top),100vh - var(--bar) - var(--gap));height:var(--gap);display:grid;place-content:center;justify-items:center;padding:0 7vw;text-align:center}
 .line,.ask{margin:0;color:var(--paint);opacity:0}
-.line{max-width:15em;font:400 var(--size)/1.02 var(--script);text-wrap:balance;color:transparent;background:var(--wear),var(--paint);-webkit-background-clip:text;background-clip:text;transition:opacity 1.1s ease}
+/* the paint is a background, so it stops at the edge of the box: the padding gives the tails of g and p somewhere to go */
+.line{max-width:15em;box-sizing:content-box;padding:.1em .15em .25em;margin:-.1em -.15em -.25em;font:400 var(--size)/1.02 var(--script);text-wrap:balance;color:transparent;background:var(--wear),var(--paint);-webkit-background-clip:text;background-clip:text;transition:opacity 1.1s ease}
 .ask{margin-top:1.5em;font:italic 400 max(15px,calc(var(--size)*.27))/1 var(--serif);letter-spacing:.04em;transition:opacity 1.1s ease .5s}
 /* for a first visit: on the next stretch of wall down, or above the first shelf in a window too short for that */
 .note{position:absolute;left:0;right:0;top:calc(var(--gap-top) + var(--gap) + var(--shelf));max-width:34em;margin:0 auto;padding:0 6vw;box-sizing:content-box;color:#b08d58;opacity:0;text-align:center;text-wrap:balance;font:400 clamp(15px,1.35vw,21px)/1.5 var(--serif);transition:opacity 1.1s ease 1s}

@@ -55,7 +55,7 @@ Firefox and Safari cannot remember a folder, so you pick it each time. Firefox a
 |---|---|---|
 | Chrome, Edge, other Chromium | Yes, asks your permission again each visit | In Chrome and Helium on a Mac |
 | Firefox | No, you pick it each visit | In Firefox 162 on a Mac |
-| Safari | No, you pick it each visit | In Safari's engine on macOS 27, not yet in Safari itself |
+| Safari | No, you pick it each visit | In Safari on macOS 27 |
 
 ## Keys
 
@@ -80,4 +80,4 @@ Everything in the recording at the top is invented: the artists, the covers (dra
 
 ## Licence
 
-[MIT](LICENSE). Made by [Aditya Kumar](https://github.com/Adi-debug-source), who also makes [Tokenmeter](https://github.com/Adi-debug-source/tokenmeter), [Bytemeter](https://github.com/Adi-debug-source/bytemeter) and [Off Limits](https://github.com/Adi-debug-source/off-limits).
+[MIT](LICENSE), apart from the Yellowtail font in `font/`, which is by Astigmatic and under the [Apache licence](font/LICENSE.txt). Made by [Aditya Kumar](https://github.com/Adi-debug-source), who also makes [Tokenmeter](https://github.com/Adi-debug-source/tokenmeter), [Bytemeter](https://github.com/Adi-debug-source/bytemeter) and [Off Limits](https://github.com/Adi-debug-source/off-limits).
